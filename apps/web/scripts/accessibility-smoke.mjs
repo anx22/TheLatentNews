@@ -31,10 +31,7 @@ const checks = [
 const failures = [];
 
 for (const check of checks) {
-  const source = await readFile(
-    new URL(`../${check.file}`, import.meta.url),
-    "utf8",
-  );
+  const source = await readFile(new URL(`../${check.file}`, import.meta.url), "utf8");
 
   if (!check.pattern.test(source)) {
     failures.push(`${check.file}: ${check.label}`);
